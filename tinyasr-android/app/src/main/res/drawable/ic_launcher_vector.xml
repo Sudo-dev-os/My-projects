@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M24,0 L84,0 Q108,0 108,24 L108,84 Q108,108 84,108 L24,108 Q0,108 0,84 L0,24 Q0,0 24,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="0"
+                android:startY="0"
+                android:endX="108"
+                android:endY="108"
+                android:type="linear">
+                <item android:color="#1A1F4B" android:offset="0.0" />
+                <item android:color="#0C356A" android:offset="0.55" />
+                <item android:color="#0E7490" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Glass waveform bars -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.55"
+        android:pathData="M30,48 C30,45 34,45 34,48 L34,60 C34,63 30,63 30,60 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.82"
+        android:pathData="M41,38 C41,35 45,35 45,38 L45,70 C45,73 41,73 41,70 Z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M52,27 C52,24 56,24 56,27 L56,81 C56,84 52,84 52,81 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.82"
+        android:pathData="M63,36 C63,33 67,33 67,36 L67,72 C67,75 63,75 63,72 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.55"
+        android:pathData="M74,46 C74,43 78,43 78,46 L78,62 C78,65 74,65 74,62 Z" />
+</vector>
