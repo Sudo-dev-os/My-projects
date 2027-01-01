@@ -1,0 +1,58 @@
+name: Build TinyASR Android APK
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'tinyasr-android/**'
+      - '.github/workflows/tinyasr-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tinyasr-android
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Run unit tests & build APK
+        run: |
+          gradle testDebugUnitTest assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk TinyASR-arm64.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TinyASR-arm64-apk
+          path: tinyasr-android/TinyASR-arm64.apk
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0-tinyasr-android
+          name: "TinyASR Android v1.0.0 (arm64-v8a)"
+          body: |
+            On-device multilingual speech recognition app powered by Telegram's Rust TinyASR engine with Liquid Glass UI.
+
+            **Install on Android:**
+            - Tap `TinyASR-arm64.apk` on your phone to install, OR
+            - Run `adb install -r TinyASR-arm64.apk` from your PC.
+          files: tinyasr-android/TinyASR-arm64.apk
